@@ -6,3 +6,4 @@ venv/
 desktop/build/
 desktop/dist/
 
+opencode.json.bkup*
