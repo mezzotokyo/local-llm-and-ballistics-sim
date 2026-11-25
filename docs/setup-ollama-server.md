@@ -19,7 +19,7 @@ LAN 内の 1 台を **常設の Ollama 推論サーバー**として構築し、
 └──────────────────┘                                   └──────────────────────┘
 ```
 
-Ollama は既定で `127.0.0.1:11434` にしかバインドしないため、**LAN からの接続には `OLLAMA_HOST=0.0.0.0:11434` の設定が必須**です。
+Ollama は既定で `127.0.0.1:11434 -- localhost` にしかバインドしないため、**LAN からの接続には `OLLAMA_HOST=0.0.0.0:11434 または <サーバーIP>:11434` の設定が必須**です。
 
 本手順は**常駐化（起動時自動起動・ログアウト後も稼働）を前提**に記述します。
 
@@ -255,7 +255,7 @@ ollama list
   "$schema": "https://opencode.ai/config.json",
   "providers": {
     "ollama": {
-      "name": "Ollama (iride)",
+      "name": "Ollama-iride (iride)",
       "settings": {
         "baseURL": "http://<サーバーIP>:11434/v1"
       },
@@ -284,37 +284,17 @@ ollama list
             "context": 65536,
             "output": 8192
           }
-        },
-        "qwen3.5:9b-nvfp4": {
-          "name": "Qwen3.5",
-          "limit": {
-            "context": 4096,
-            "output": 8192
-          }
-        },
-        "gemma4:12b-nvfp4": {
-          "name": "Gemma4",
-          "limit": {
-            "context": 4096,
-            "output": 8192
-          }
-        },
-        "granite4.1:3b": {
-          "name": "Granite 3B (Light Weight)",
-          "limit": {
-            "context": 4096,
-            "output": 8192
-          }
         }
       }
     }
   },
-  "model": "ollama/iride:expert_engineer",
-  "agents": {
-    "title": {
-      "model": "ollama/granite4.1:3b"
-    }
-  }
+  "model": "ollama/iride:technical_auditor",
+  "permissions": [
+    { "action": "shell", "resource": "git commit *", "effect": "ask" }
+  ],
+  "policies": [
+    { "action": "tool.use", "resource": "shell:git push *", "effect": "deny" }
+  ]
 }
 ```
 
