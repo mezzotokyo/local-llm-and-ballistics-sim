@@ -254,7 +254,7 @@ ollama list
 {
   "$schema": "https://opencode.ai/config.json",
   "providers": {
-    "ollama": {
+    "ollama-iride": {
       "name": "Ollama-iride (iride)",
       "settings": {
         "baseURL": "http://<サーバーIP>:11434/v1"
@@ -288,7 +288,7 @@ ollama list
       }
     }
   },
-  "model": "ollama/iride:technical_auditor",
+  "model": "ollama-iride/iride:technical_auditor",
   "permissions": [
     { "action": "shell", "resource": "git commit *", "effect": "ask" }
   ],
